@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CyberShield – Cybersecurity Learning Platform</title>
+<style>
+:root{--bg:#080B11;--card:#111620;--sec:#151C28;--pri:#25A9F7;--tx:#F5F7FA;--tx2:#AAB4C3;--bd:#222B38}
+[data-theme=light]{--bg:#F5F7FA;--card:#fff;--sec:#EDF1F6;--pri:#087FD1;--tx:#17212F;--tx2:#657386;--bd:#E1E7EF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,Poppins,system-ui,sans-serif;transition:background .3s,color .3s;overflow-x:hidden}
+a{color:var(--pri)}h1,h2,h3{line-height:1.15;margin:0}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--bd)}
+.nav{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:var(--tx);text-decoration:none}
+.logo svg{width:30px;height:30px}.links{display:flex;gap:26px;flex:1;margin-left:20px}
+.links a{color:var(--tx);text-decoration:none;font-size:15px;padding:24px 0 20px;border-bottom:2px solid transparent}
+.links a.on{color:var(--pri);border-color:var(--pri)}
+input,select,textarea,button{font:inherit;color:var(--tx)}
+input,select,textarea{background:var(--sec);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;width:100%}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--pri)}
+#q{width:230px;border-radius:30px}.burger{display:none;background:none;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;font-size:20px;cursor:pointer}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:12px 24px;border-radius:30px;border:1px solid var(--tx);background:none;cursor:pointer;text-decoration:none;font-weight:500;color:var(--tx)}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#04121F}.btn.s{padding:7px 14px;font-size:14px;border-color:var(--bd);background:var(--sec)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px;transition:.25s}
+a.card{display:block;text-decoration:none;color:var(--tx)}.card.h:hover{transform:translateY(-4px);border-color:var(--pri)}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.g6{grid-template-columns:repeat(6,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.pill{display:inline-block;border:1px solid var(--pri);color:var(--pri);border-radius:30px;padding:4px 14px;font-size:13px;margin-bottom:18px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;padding:56px 0 30px}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:800}.hero h1 b{color:var(--pri)}
+.hero p{color:var(--tx2);font-size:19px;max-width:560px;margin:20px 0 28px}.hero svg{width:100%;max-height:360px}
+.stat{display:flex;gap:14px;align-items:center;padding:16px}.stat b{font-size:20px;display:block}.stat span,.mut{color:var(--tx2);font-size:14px}
+.ico{width:28px;height:28px;stroke:var(--pri);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.xc{text-align:center}.xc .ico{margin:0 auto 8px;display:block}.xc h3{font-size:16px}
+section.pg{display:none;padding:40px 0 90px}section.pg.on{display:block}
+.pt{font-size:34px;margin-bottom:6px}.sub{color:var(--tx2);margin:0 0 26px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;padding:0 20px}
+summary{cursor:pointer;padding:15px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary::after{content:"+";color:var(--pri);font-size:22px}details[open] summary::after{content:"–"}
+details>div{padding-bottom:16px;color:var(--tx2)}details h4{margin:10px 0 2px;color:var(--tx);font-size:14px}
+.tag{font-size:12px;border:1px solid var(--bd);background:var(--sec);border-radius:20px;padding:2px 10px;color:var(--tx2);margin-right:4px}
+.bar{height:8px;background:var(--sec);border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--pri);width:0;transition:.3s}
+label.ck{display:flex;gap:10px;padding:5px 0;cursor:pointer;color:var(--tx)}label.ck input{width:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.out{background:var(--sec);border:1px solid var(--bd);border-radius:12px;padding:12px;font-family:ui-monospace,monospace;font-size:14px;word-break:break-all;white-space:pre-wrap;min-height:44px;margin-top:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.chips .btn{padding:6px 16px;font-size:14px;border-color:var(--bd)}.chips .btn.on{background:var(--pri);color:#04121F;border-color:var(--pri)}
+footer{border-top:1px solid var(--bd);padding:26px 0;color:var(--tx2);font-size:14px;text-align:center}
+#th{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:30px;padding:4px;box-shadow:0 4px 18px #0005}
+#th button{width:34px;height:34px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+#th button.on{background:var(--pri)}#th svg{width:18px;height:18px;stroke:var(--tx);fill:none;stroke-width:2}#th .on svg{stroke:#04121F}
+@media(max-width:1000px){.g6,.g5{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr}.hero svg{max-height:260px}}
+@media(max-width:820px){.burger{display:block;margin-left:auto}#q{width:140px}.links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--bd);margin:0;padding:8px 24px}.links.open{display:flex}.links a{padding:12px 0}.nav{gap:12px}}
+@media(max-width:560px){.g6,.g5{grid-template-columns:1fr 1fr}#q{display:none}.pt{font-size:28px}}
+</style></head><body>
+<header><div class="w nav"><a class="logo" href="#home"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><rect x="9" y="10" width="6" height="5" rx="1"/></svg>CyberShield</a>
+<nav class="links" id="nv"><a href="#home">Home</a><a href="#learning">Learning</a><a href="#tools">Tools</a><a href="#roadmap">Roadmap</a><a href="#labs">Labs</a><a href="#threats">Threats</a><a href="#about">About</a></nav>
+<input id="q" type="search" placeholder="Search…" aria-label="Search"><button class="burger" id="bg" aria-label="Menu">☰</button></div></header>
+<main class="w">
+<section class="pg" id="home"><div class="hero"><div><span class="pill">● LEARN • PRACTICE • STAY SECURE</span><h1>Master the World of <b>Cybersecurity</b></h1><p>Your Complete Guide to Cybersecurity – Learn, Explore and Stay Safe in the Digital World.</p><a class="btn p" href="#learning">Explore Learning →</a> <a class="btn" href="#tools">Explore Tools</a></div>
+<svg viewBox="0 0 400 360"><ellipse cx="200" cy="170" rx="185" ry="55" transform="rotate(-12 200 170)" fill="none" stroke="#25A9F7" stroke-opacity=".5"/><path d="M200 30l105 38v85c0 70-45 120-105 150-60-30-105-80-105-150V68z" fill="#25A9F7" fill-opacity=".1" stroke="#25A9F7" stroke-width="10" stroke-linejoin="round"/><rect x="160" y="150" width="80" height="62" rx="10" fill="#25A9F7"/><path d="M175 150v-18a25 25 0 0150 0v18" fill="none" stroke="#25A9F7" stroke-width="12"/><circle cx="200" cy="178" r="7" fill="#080B11"/></svg></div>
+<div class="g g5" id="stats"></div>
+<h2 style="margin:50px 0 6px">Explore Sections</h2><p class="sub">Everything you need to build your cybersecurity knowledge.</p><div class="g g6" id="ex"></div>
+<h3 style="margin:40px 0 10px">Daily tip</h3><div class="card" id="tip"></div></section>
+
+<section class="pg" id="learning"><h1 class="pt">Learning Library</h1><p class="sub">18 modules in a documentation style. Expand a topic to read.</p><div id="ll"></div></section>
+<section class="pg" id="tools"><h1 class="pt">Tools Directory</h1><p class="sub">Search and filter widely used security tools.</p><input id="ts" placeholder="Search tools…" style="margin-bottom:12px"><div class="chips" id="tc"></div><div class="g" id="tl"></div></section>
+<section class="pg" id="roadmap"><h1 class="pt">SOC Analyst Roadmap</h1><p class="sub">Follow levels 1 to 10 in order. Progress saves in this browser.</p><div class="card"><b id="pp">0%</b> complete<div class="bar"><i id="pb"></i></div></div><br><div id="rm"></div></section>
+<section class="pg" id="labs"><h1 class="pt">Practical Labs</h1><p class="sub">Use only your own virtual machines or intentionally vulnerable practice environments.</p><div id="lb"></div></section>
+<section class="pg" id="threats"><h1 class="pt">Threat Encyclopedia</h1><p class="sub">Conceptual explanations focused on recognition and defence.</p><div id="th2"></div></section>
+<section class="pg" id="utilities"><h1 class="pt">Utilities</h1><p class="sub">Everything runs locally in your browser. Nothing is sent anywhere or saved.</p><div class="g" id="ut"></div></section>
+<section class="pg" id="search"><h1 class="pt">Search results</h1><p class="sub" id="sq"></p><div class="g" id="sr"></div></section>
+<section class="pg" id="about"><h1 class="pt">About CyberShield</h1><div class="card"><p>CyberShield is a free, static cybersecurity education project built with HTML, CSS and vanilla JavaScript. All content is curated, with no live data, no breach lookups and no monitoring. Utilities use the Web Crypto API and run only on your device.</p><p class="mut">Learn only in lab environments you own or have written permission to test.</p></div></section>
+</main>
+<footer>CyberShield © 2026 · Educational use only</footer>
+<div id="th" role="group" aria-label="Theme"><button id="td" title="Dark"><svg viewBox="0 0 24 24"><path d="M21 13a9 9 0 11-10-10 7 7 0 0010 10z"/></svg></button><button id="tli" title="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button></div>
+<script>
+const $=s=>document.querySelector(s),E=(t,h,c)=>{const e=document.createElement(t);e.innerHTML=h;if(c)e.className=c;return e};
+const ST=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const I=p=>`<svg class="ico" viewBox="0 0 24 24">${p}</svg>`;
+// theme
+function theme(t){document.documentElement.dataset.theme=t;$('#td').classList.toggle('on',t=='dark');$('#tli').classList.toggle('on',t=='light');ST('cs_theme',t)}
+$('#td').onclick=()=>theme('dark');$('#tli').onclick=()=>theme('light');theme(ST('cs_theme')||'dark');
+// data
+const LRN=`Cybersecurity Fundamentals|Protecting systems, networks and data from digital attacks.|CIA triad, risk, defence in depth, least privilege|Phishing, malware, weak passwords|Patching, MFA, backups, user training
+Networking Fundamentals|How devices communicate using layered protocols.|OSI/TCP-IP, IP addressing, DNS, DHCP, ports|Sniffing, spoofing, open ports|Segmentation, firewalls, encryption in transit
+Linux Fundamentals|Using the Linux OS, the base of most security tooling.|Filesystem, permissions, processes, services, shell|Weak permissions, exposed services|Least privilege, updates, SSH keys, auditing
+Windows Security|Securing Windows endpoints and Active Directory.|Accounts, Event Logs, Group Policy, Defender, Sysmon|Credential theft, macro malware|Patching, LAPS, MFA, logging
+Network Security|Controlling and monitoring traffic.|Firewalls, IDS/IPS, VPN, VLANs, Zero Trust|MITM, DDoS, rogue devices|Segmentation, monitoring, strong VPN configs
+Ethical Hacking|Authorised testing to find weaknesses before attackers do.|Scope, rules of engagement, recon, reporting|Misconfigurations, unpatched software|Regular tests, remediation tracking
+Web Application Security|Protecting web apps against common flaws.|OWASP Top 10, sessions, input validation|SQL injection, XSS, broken access control|Parameterised queries, output encoding, CSP
+Cloud Security|Securing cloud accounts, data and workloads.|Shared responsibility, IAM, encryption, logging|Public buckets, leaked keys|Least-privilege IAM, MFA, config scanning
+Cryptography|Protecting data with mathematical techniques.|Symmetric/asymmetric keys, hashing, TLS, signatures|Weak algorithms, key leaks|Modern algorithms, key management
+Digital Forensics|Collecting and analysing digital evidence.|Chain of custody, imaging, timelines, memory analysis|Evidence tampering|Write-blockers, hashing, documentation
+Incident Response|Handling security incidents in a structured way.|Identify, contain, eradicate, recover, lessons learned|Slow detection, poor coordination|Playbooks, drills, clear roles
+SOC Fundamentals|A team monitoring and responding to threats continuously.|Tiers 1-3, SIEM, alerts, triage|Alert fatigue, blind spots|Tuned rules, runbooks, metrics
+Malware Analysis|Understanding what suspicious software does.|Static/dynamic analysis, sandboxes, IOCs|Ransomware, trojans, loaders|Isolated labs, EDR, application allow-listing
+Vulnerability Assessment|Finding and prioritising weaknesses.|CVE, CVSS, scanning, patch cycles|Unpatched systems|Regular scans, risk-based patching
+Information Security|Governing security through policies and controls.|Policies, compliance, risk management, ISO 27001|Insider risk, policy gaps|Audits, access reviews, awareness
+Security Awareness|Helping people recognise and report threats.|Phishing, passwords, social engineering, reporting|Human error, scams|Training, simulations, easy reporting
+Application Security|Building security into software.|Secure SDLC, code review, dependency checks|Vulnerable libraries, injection|SAST/DAST, threat modelling
+Threat Intelligence|Using evidence about adversaries to improve defence.|IOCs, TTPs, MITRE ATT&CK, feeds|Targeted campaigns|Feed integration, hunting, sharing`.split("\n").map(l=>l.split("|"));
+const TL=`Nmap|Networking|Host and port scanner for network discovery.|Beginner|https://nmap.org/docs.html
+Wireshark|Networking|Packet capture and protocol analysis.|Intermediate|https://www.wireshark.org/docs/
+Netcat|Networking|Reads and writes data across network connections.|Intermediate|https://nmap.org/ncat/
+tcpdump|Networking|Command-line packet capture.|Intermediate|https://www.tcpdump.org/manpages/tcpdump.1.html
+Burp Suite|Penetration Testing|Web app testing proxy.|Intermediate|https://portswigger.net/burp/documentation
+Metasploit|Penetration Testing|Framework for authorised exploit testing.|Advanced|https://docs.metasploit.com/
+OWASP ZAP|Penetration Testing|Free web app security scanner.|Beginner|https://www.zaproxy.org/docs/
+Nikto|Penetration Testing|Web server misconfiguration scanner.|Beginner|https://github.com/sullo/nikto/wiki
+Kali Linux|Operating Systems|Security-focused Linux distribution.|Beginner|https://www.kali.org/docs/
+Ubuntu|Operating Systems|Popular Linux distro for labs and servers.|Beginner|https://ubuntu.com/tutorials
+Parrot OS|Operating Systems|Security and privacy Linux distribution.|Beginner|https://parrotsec.org/docs/
+Maltego|OSINT|Link analysis of public information.|Intermediate|https://docs.maltego.com/
+Shodan|OSINT|Search engine for internet-connected devices.|Beginner|https://help.shodan.io/
+theHarvester|OSINT|Collects emails and subdomains from public sources.|Beginner|https://github.com/laramies/theHarvester
+WHOIS|OSINT|Domain registration lookup.|Beginner|https://lookup.icann.org/
+Splunk|SOC & Defensive|SIEM for log search and dashboards.|Intermediate|https://docs.splunk.com/
+Wazuh|SOC & Defensive|Open-source XDR and SIEM.|Intermediate|https://documentation.wazuh.com/
+Elastic Security|SOC & Defensive|Search-based SIEM and endpoint security.|Intermediate|https://www.elastic.co/guide/en/security/current/index.html
+Security Onion|SOC & Defensive|Network security monitoring distribution.|Advanced|https://docs.securityonion.net/
+Microsoft Sentinel|SOC & Defensive|Cloud-native SIEM and SOAR.|Intermediate|https://learn.microsoft.com/azure/sentinel/
+Autopsy|Digital Forensics|Disk image forensic analysis.|Beginner|https://www.autopsy.com/support/documentation/
+FTK Imager|Digital Forensics|Forensic disk imaging.|Beginner|https://www.exterro.com/digital-forensics-software/ftk-imager
+Volatility|Digital Forensics|Memory forensics framework.|Advanced|https://volatility3.readthedocs.io/`.split("\n").map(l=>l.split("|"));
+const RM=`IT Fundamentals|Beginner|Computer hardware and software;Operating systems;Windows basics;Linux basics;Processes and services;Filesystems
+Networking|Beginner|OSI model;TCP/IP;IPv4 and IPv6;DNS;DHCP;HTTP and HTTPS;Ports and protocols;Firewalls;VPN;Routing and switching
+Cybersecurity Fundamentals|Beginner|CIA triad;Authentication;Authorization;Encryption;Hashing;Malware;Phishing;Vulnerabilities;MITRE ATT&CK
+SOC Fundamentals|Beginner|What is a SOC;SOC architecture;Tier 1, 2 and 3;SIEM;Log collection;Event correlation;Alert monitoring;Security dashboards
+Security Tools|Intermediate|Splunk;Wazuh;Elastic SIEM;Wireshark;Sysmon;Windows Event Viewer;VirusTotal;Security Onion
+Threat Detection|Intermediate|Brute-force detection;Suspicious login investigation;Phishing analysis;Malware alert investigation;Endpoint monitoring;Incident classification;Incident triage
+Incident Response|Intermediate|Identification;Containment;Eradication;Recovery;Lessons learned;Incident documentation
+Practical SOC Labs|Intermediate|Install Ubuntu VM;Explore Windows Event Logs;Configure Sysmon;Install Wazuh in a lab;Generate sample security events;Investigate failed logins;Analyse network traffic;Investigate sample phishing emails;Create basic detection rules;Write incident reports
+Advanced Blue Team Skills|Advanced|Threat hunting;Detection engineering;MITRE ATT&CK mapping;YARA;Sigma rules;Threat intelligence;EDR and XDR;Python scripting;SOAR fundamentals
+Career Preparation|Advanced|Tier 1 responsibilities;Interview preparation;Practical assessments;Resume preparation;GitHub projects;Home SOC lab;Entry-level job preparation`.split("\n").map(l=>{l=l.split("|");return[l[0],l[1],l[2].split(";")]});
+const THR=`Phishing|Deceptive messages that trick users into revealing data or clicking links.|Urgent tone, mismatched sender, odd links|Credential theft, fraud|Header and URL analysis, mail filters|Email filtering, MFA, user reporting
+Spear Phishing|Targeted phishing using personal or organisational details.|Highly specific lure, impersonated colleague|Account takeover, data loss|Anomalous sender and login alerts|Verification by phone, DMARC, training
+Ransomware|Malware that encrypts files and demands payment.|Renamed files, mass file changes, ransom note|Downtime, data loss|EDR alerts, unusual file I/O|Offline backups, patching, least privilege
+Trojan|Malware disguised as legitimate software.|Unexpected processes, slow system|Backdoor access|Antivirus and EDR, process review|Download from trusted sources, allow-listing
+Spyware|Software that secretly collects user activity.|Unknown programs, battery or data drain|Privacy loss|Endpoint scanning, network anomalies|Permission reviews, updates
+Keyloggers|Tools recording keystrokes.|Odd input lag, unknown drivers|Stolen credentials|EDR, hook detection|MFA, password managers, patching
+SQL Injection|Untrusted input altering database queries.|Database errors, unusual query logs|Data exposure|WAF and query log review|Parameterised queries, least-privilege DB users
+Cross-Site Scripting|Injected scripts running in other users' browsers.|Unexpected scripts in page output|Session theft|Input scanning, CSP reports|Output encoding, CSP, sanitisation
+DDoS|Overwhelming a service with traffic.|Slowness, sudden traffic spikes|Outages|Traffic baselines, rate-limit alerts|CDN, rate limiting, scrubbing services
+Man-in-the-Middle|Attacker intercepts communication between two parties.|Certificate warnings, odd Wi-Fi networks|Data interception|ARP and certificate monitoring|HTTPS/HSTS, VPN, avoid untrusted Wi-Fi
+Brute-force Attacks|Repeated guessing of credentials.|Many failed logins from one source|Account compromise|Failed-login alerting|Lockouts, MFA, strong passwords
+Social Engineering|Manipulating people rather than systems.|Pressure, secrecy, unusual requests|Fraud, access leaks|Reports and verification trails|Awareness training, call-back verification
+Zero-day Vulnerabilities|Flaws unknown to the vendor with no patch yet.|Unusual crashes or behaviour|Unpatched exposure|Behavioural EDR, threat intel|Defence in depth, rapid patching, segmentation`.split("\n").map(l=>l.split("|"));
+const LAB=`Networking: Capture traffic with Wireshark|Understand packets and protocols|Wireshark, your own computer|Open Wireshark, choose your interface, start capture, browse a website, apply filter dns then http, inspect a packet.|You see DNS queries and HTTP/TLS flows.|Only capture your own network.
+Linux: File permissions|Practise chmod and chown|Ubuntu VM|Run mkdir lab; touch lab/a.txt; ls -l lab; chmod 600 lab/a.txt; ls -l lab.|Permissions show -rw-------.|Use a VM, not a production system.
+Windows Security: Event Logs|Read login events|Windows VM|Open Event Viewer, Windows Logs, Security, filter Event ID 4624 and 4625, review fields.|You can tell successful from failed logons.|Do not export logs containing real user data.
+SOC: Triage failed logins|Practise alert triage|Sample log lines, text editor|Use the Log Analyser utility with sample lines, find repeated IPs, classify as brute-force or noise, write a short note.|A written triage summary.|Use sample data only.
+Web Security: Practise on DVWA|Learn injection and XSS defensively|DVWA or OWASP Juice Shop in a local VM|Install the app locally, set security level low, observe a flaw, then raise the level and compare behaviour.|You understand how fixes block the flaw.|Never test sites you do not own.
+Log Analysis: Find suspicious activity|Spot anomalies in auth logs|Sample auth.log|Count failures per IP, spot a success after many failures, note timestamps.|A short list of suspicious events.|Use sample or lab logs.
+Cryptography: Hashing and encoding|Tell hashing from encoding|This site's Utilities|Hash a sentence with SHA-256, change one letter, compare; Base64-encode and decode text.|Hashes differ greatly; Base64 is reversible.|Never enter real passwords.`.split("\n").map(l=>l.split("|"));
+const TIPS=["Use a unique password for every account.","Enable multi-factor authentication wherever possible.","Hover over links to check the real destination.","Keep your operating system and apps updated.","Back up important files offline.","Be suspicious of urgent requests for money or credentials."];
+// helpers
+const det=(t,b,o)=>{const d=E('details',`<summary>${t}</summary><div>${b}</div>`);d.id=o||'';return d};
+const hd=(h,t)=>`<h4>${h}</h4><p style="margin:0">${t}</p>`;
+// home
+const ST_=[["18+","Learning Modules",'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM9 7h6"/>'],["22","Security Tools",'<path d="M14 6a4 4 0 005 5l-8 8a2 2 0 01-3-3z"/>'],["SOC Analyst","Roadmap",'<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12H5v5M12 12h7v5"/>'],["7+","Practical Labs",'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>'],["100%","Free Access",'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5zM9 12l2 2 4-4"/>']];
+$('#stats').append(...ST_.map(s=>E('div',I(s[2])+`<div><b>${s[0]}</b><span>${s[1]}</span></div>`,'card stat')));
+const EX=[["Learning Library","learning",ST_[0][2]],["Tools Directory","tools",ST_[1][2]],["Threat Encyclopedia","threats",ST_[4][2]],["Cyber Labs","labs",ST_[3][2]],["SOC Roadmap","roadmap",ST_[2][2]],["Utilities","utilities",'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>']];
+$('#ex').append(...EX.map(e=>{const a=E('a',I(e[2])+`<h3>${e[0]}</h3>`,'card h xc');a.href='#'+e[1];return a}));
+$('#tip').textContent=TIPS[new Date().getDate()%TIPS.length];
+// learning
+$('#ll').append(...LRN.map((l,i)=>det(l[0],hd('Introduction & definition',l[1])+hd('Key concepts',l[2])+hd('Common threats',l[3])+hd('Prevention',l[4])+hd('Learn more',`Practise in a lab VM and read the official documentation for the tools in the <a href="#tools">Tools Directory</a>.`),'l'+i)));
+// tools
+let cat='All';const cats=['All',...new Set(TL.map(t=>t[1]))];
+function rt(){const q=$('#ts').value.toLowerCase();$('#tc').innerHTML='';cats.forEach(c=>{const b=E('button',c,'btn'+(c==cat?' on':''));b.onclick=()=>{cat=c;rt()};$('#tc').append(b)});
+$('#tl').innerHTML='';TL.filter(t=>(cat=='All'||t[1]==cat)&&(t.join(' ').toLowerCase().includes(q))).forEach(t=>$('#tl').append(E('div',`<h3>${t[0]}</h3><p><span class="tag">${t[1]}</span><span class="tag">${t[3]}</span></p><p class="mut">${t[2]}</p><p class="mut">Beginners: follow the official docs and practise in a lab you own.</p><a href="${t[4]}" target="_blank" rel="noopener">Official documentation ↗</a>`,'card h')))}
+$('#ts').oninput=rt;rt();
+// roadmap
+function rp(){let d=0,n=0;RM.forEach((l,i)=>{let c=0;l[2].forEach((_,j)=>{n++;if(ST(`cs_r${i}_${j}`)=='1'){d++;c++}});const e=$('#lp'+i);if(e)e.textContent=Math.round(c/l[2].length*100)+'%'});const p=Math.round(d/n*100);$('#pp').textContent=p+'%';$('#pb').style.width=p+'%'}
+$('#rm').append(...RM.map((l,i)=>{const d=det(`Level ${i+1}: ${l[0]} <span><span class="tag">${l[1]}</span><span class="tag" id="lp${i}">0%</span></span>`,'');l[2].forEach((it,j)=>{const lb=E('label',`<input type="checkbox" ${ST(`cs_r${i}_${j}`)=='1'?'checked':''}> ${it}`,'ck');lb.firstChild.onchange=e=>{ST(`cs_r${i}_${j}`,e.target.checked?'1':'0');rp()};d.lastChild.append(lb)});return d}));rp();
+// labs & threats
+$('#lb').append(...LAB.map(l=>det(l[0],hd('Aim',l[1])+hd('Requirements',l[2])+hd('Theory','Understand the concept before the steps; observe, then explain what happened.')+hd('Steps',l[3])+hd('Expected output',l[4])+hd('Learning outcome',l[1])+hd('Safety precautions',l[5]))));
+$('#th2').append(...THR.map((t,i)=>det(t[0],hd('Definition',t[1])+hd('How it works (conceptually)',t[1])+hd('Warning signs',t[2])+hd('Impact',t[3])+hd('Detection',t[4])+hd('Prevention / defensive examples',t[5]),'t'+i)));
+// utilities
+const U=[];const ut=(t,h)=>U.push([t,h]);
+const cp=id=>navigator.clipboard.writeText($('#'+id).textContent).catch(()=>{});
+const act=(o,r)=>`<div class="row"><button class="btn s" onclick="${r}">Run</button><button class="btn s" onclick="cp('${o}')">Copy</button><button class="btn s" onclick="rs('${o}')">Reset</button></div>`;
+window.cp=cp;window.rs=id=>{const c=$('#'+id).closest('.card');c.querySelectorAll('input:not([type=checkbox]),textarea').forEach(e=>e.value=e.defaultValue||'');$('#'+id).textContent=''};
+ut('Password Strength Checker',`<input id="ps" type="password" placeholder="Type a password (not saved)"><div class="out" id="pso"></div>`);
+$('#ut').append(...[]);
+ut('Hash Generator (Web Crypto)',`<textarea id="hi" rows="2" placeholder="Text"></textarea><select id="ha"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select><div class="out" id="ho"></div>`+act('ho','hs()'));
+ut('Base64 / URL Encoder & Decoder',`<textarea id="bi" rows="2" placeholder="Text"></textarea><select id="bm"><option value="be">Base64 encode</option><option value="bd">Base64 decode</option><option value="ue">URL encode</option><option value="ud">URL decode</option></select><div class="out" id="bo"></div>`+act('bo','bs()'));
+ut('IPv4 Validator',`<input id="ip" placeholder="192.168.1.10"><div class="out" id="ipo"></div>`+act('ipo','ic()'));
+ut('IPv4 Subnet Calculator',`<input id="si" placeholder="192.168.1.10/24"><div class="out" id="so"></div>`+act('so','sc()'));
+ut('Secure Password Generator',`<input id="gl" type="number" value="16" min="8" max="64"><label class="ck"><input id="gs" type="checkbox" checked> Include symbols</label><div class="out" id="go"></div>`+act('go','gp()'));
+ut('Basic Log Analyser',`<textarea id="li" rows="4" placeholder="Paste log lines, e.g. Failed password for root from 10.0.0.5"></textarea><div class="out" id="lo"></div>`+act('lo','la()'));
+ut('Phishing URL Awareness Checker',`<input id="pu" placeholder="https://example.com/login"><div class="out" id="puo"></div>`+act('puo','pc()')+`<p class="mut">Local heuristics only. It cannot verify reputation or live threats. Always verify independently.</p>`);
+ut('Command Cheatsheets',`<div class="mut" style="font-family:monospace;font-size:13px"><b>Linux:</b> ls -la · cd · cat · grep -r · chmod · ps aux · ss -tulpn · tail -f /var/log/auth.log · whoami<br><b>Windows CMD:</b> dir · cd · type · ipconfig /all · netstat -ano · tasklist · ping · nslookup · whoami</div>`);
+$('#ut').append(...U.map(u=>E('div',`<h3 style="margin-bottom:10px">${u[0]}</h3>${u[1]}`,'card')));
+$('#ps').oninput=e=>{const p=e.target.value;let s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^\w]/.test(p))s++;if(/password|1234|qwerty/i.test(p))s=Math.min(s,1);$('#pso').textContent=p?['Very weak','Weak','Fair','Good','Strong','Very strong'][s]+` (${s}/5). Use 12+ characters, mixed types, no common words.`:''};
+window.hs=async()=>{const t=$('#hi').value;if(!t){$('#ho').textContent='Enter some text.';return}const a=$('#ha').value,d=await crypto.subtle.digest(a,new TextEncoder().encode(t));$('#ho').textContent=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')};
+window.bs=()=>{const t=$('#bi').value,m=$('#bm').value;try{$('#bo').textContent=m=='be'?btoa(String.fromCharCode(...new TextEncoder().encode(t))):m=='bd'?new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0))):m=='ue'?encodeURIComponent(t):decodeURIComponent(t)}catch(e){$('#bo').textContent='Invalid input for this operation.'}};
+const v4=s=>{const p=s.trim().split('.');return p.length==4&&p.every(x=>/^\d{1,3}$/.test(x)&&+x<256)?p.map(Number):null};
+window.ic=()=>{const p=v4($('#ip').value);if(!p){$('#ipo').textContent='Invalid IPv4 address.';return}const[a,b]=p;const t=a==10||(a==172&&b>=16&&b<32)||(a==192&&b==168)?'Private':a==127?'Loopback':a==169&&b==254?'Link-local':a>=224?'Reserved/Multicast':'Public';$('#ipo').textContent='Valid IPv4. Type: '+t};
+window.sc=()=>{const m=$('#si').value.trim().match(/^(.+)\/(\d{1,2})$/),p=m&&v4(m[1]),c=m&&+m[2];if(!p||c>32){$('#so').textContent='Use format 192.168.1.10/24';return}const ip=p.reduce((x,y)=>x*256+y,0),mk=c?(0xFFFFFFFF<<(32-c))>>>0:0,n=(ip&mk)>>>0,b=(n|~mk)>>>0,f=x=>[x>>>24,x>>16&255,x>>8&255,x&255].join('.');const h=c>=31?(c==32?1:2):2**(32-c)-2;$('#so').textContent=`Network: ${f(n)}\nMask: ${f(mk)}\nBroadcast: ${f(b)}\nRange: ${f(c>=31?n:n+1)} – ${f(c>=31?b:b-1)}\nUsable hosts: ${h}`};
+window.gp=()=>{const L=Math.min(64,Math.max(8,+$('#gl').value||16)),ch='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'+($('#gs').checked?'!@#$%^&*-_=+?':'');const r=new Uint32Array(L);crypto.getRandomValues(r);$('#go').textContent=[...r].map(x=>ch[x%ch.length]).join('')};
+window.la=()=>{const ls=$('#li').value.split('\n').filter(x=>x.trim());if(!ls.length){$('#lo').textContent='Paste some log lines.';return}const f=ls.filter(l=>/fail|denied|invalid/i.test(l)),ips={};f.forEach(l=>(l.match(/\b\d{1,3}(\.\d{1,3}){3}\b/g)||[]).forEach(i=>ips[i]=(ips[i]||0)+1));const top=Object.entries(ips).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>`${x[0]} (${x[1]})`).join(', ')||'none';$('#lo').textContent=`Lines: ${ls.length}\nFailure-like lines: ${f.length}\nTop IPs in failures: ${top}\n`+(f.length>=5?'Possible brute-force pattern: investigate.':'No obvious pattern.')};
+window.pc=()=>{let u=$('#pu').value.trim();if(!u){$('#puo').textContent='Enter a URL.';return}let x;try{x=new URL(/^https?:/.test(u)?u:'http://'+u)}catch(e){$('#puo').textContent='Not a valid URL.';return}const w=[],h=x.hostname;if(x.protocol!='https:')w.push('Not HTTPS');if(/^\d+(\.\d+){3}$/.test(h))w.push('IP address used as host');if(h.includes('xn--'))w.push('Punycode (possible lookalike)');if(h.split('.').length>4)w.push('Many subdomains');if(u.includes('@'))w.push('Contains @ symbol');if(/login|verify|secure|account|update/i.test(h))w.push('Sensitive keyword in domain');if(h.length>40)w.push('Very long domain');$('#puo').textContent=w.length?'Warning signs:\n- '+w.join('\n- '):'No obvious red flags in the text, but this does not prove the link is safe.'};
+// search & routing
+function srch(v){v=v.toLowerCase().trim();if(!v)return;const R=[];LRN.forEach((l,i)=>l.join(' ').toLowerCase().includes(v)&&R.push([l[0],'Learning','learning']));TL.forEach(t=>t.join(' ').toLowerCase().includes(v)&&R.push([t[0],'Tool','tools']));THR.forEach(t=>t.join(' ').toLowerCase().includes(v)&&R.push([t[0],'Threat','threats']));RM.forEach(l=>(l[0]+l[2].join(' ')).toLowerCase().includes(v)&&R.push([l[0],'Roadmap','roadmap']));$('#sq').textContent=R.length+' result(s) for "'+v+'"';$('#sr').innerHTML='';R.forEach(r=>{const a=E('a',`<h3>${r[0]}</h3><span class="tag">${r[1]}</span>`,'card h');a.href='#'+r[2];$('#sr').append(a)});show('search')}
+$('#q').onkeydown=e=>{if(e.key=='Enter')srch(e.target.value)};
+function show(id){if(!$('#'+id)||!$('#'+id).classList.contains('pg'))id='home';document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==id));document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.hash=='#'+id));$('#nv').classList.remove('open');scrollTo(0,0)}
+addEventListener('hashchange',()=>show(location.hash.slice(1)||'home'));show(location.hash.slice(1)||'home');
+$('#bg').onclick=()=>$('#nv').classList.toggle('open');
+</script></body></html>
